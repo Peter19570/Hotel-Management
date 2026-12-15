@@ -138,7 +138,7 @@ Each feature keeps its own controller, service, repository, model, DTOs and mapp
      }
      mvn spring-boot:run
      ```
-6. The first admin account is created automatically on startup from the admin variables in `.env.example`. Log in with it.
+6. The first admin account is created on startup from `ADMIN_EMAIL` and `ADMIN_PASSWORD` (the password must be at least 8 characters). Leave `ADMIN_EMAIL` blank to skip. Log in with that account.
 7. Set `SWAGGER_ENABLED=true` in development to open the docs at `/swagger-ui/index.html`. Log in through `POST /api/v1/auth/login`, then use **Authorize** with the access token.
 8. Before guests can book online, log in as admin and save the hotel's MoMo details with `PUT /api/v1/settings`.
 
@@ -157,15 +157,18 @@ Everything is configured through environment variables (see `.env.example` for t
 | `CORS_ORIGINS_ALLOWED` | yes | Comma-separated exact origins (no `*`), including your web client |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | yes | SMTP settings |
 | `MAIL_FRONTEND_URL` | yes | Base URL used in email links |
-| `APP_MAIL_FROM` | no | Sender address if the SMTP username isn't one |
+| `APP_MAIL_FROM` | no (`MAIL_USERNAME`) | Sender address if the SMTP username isn't one |
 | `WEBAUTHN_ALLOWED_ORIGINS`, `WEBAUTHN_RP_ID` | yes | Passkey origins and relying-party domain |
 | `GOOGLE_CLIENT_ID` | yes | Google OAuth client ID(s), comma-separated |
+| `ADMIN_EMAIL` | no (blank skips seeding) | Email of the first admin. An existing account with this email is promoted to ADMIN |
+| `ADMIN_PASSWORD` | no (blank) | Password for a newly created admin. At least 8 characters |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | yes | Cloudinary account for room photos |
 | `CLOUDINARY_UPLOAD_PRESET` | yes | Name of the signed upload preset |
 | `CLOUDINARY_ROOT_FOLDER` | no (`hotel`) | Top-level folder for the photos |
 | `SWAGGER_ENABLED` | no (`false`) | Publish the API docs |
-| `EXPOSED_ENDPOINTS`, `BASE_URL` | no | Actuator endpoints and base path |
-| `APP_NAME` | no | Application name (also used as the passkey RP name) |
+| `EXPOSED_ENDPOINTS` | no (`health,info`) | Actuator endpoints to expose |
+| `BASE_URL` | no (`/actuator`) | Actuator base path |
+| `APP_NAME` | no (`auth-starter`) | Application name (also used as the passkey RP name) |
 
 ---
 
